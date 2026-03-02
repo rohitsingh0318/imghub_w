@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ImageHub — Product Requirements Document</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#f4f6fb;color:#1a1a2e;font-size:15px;line-height:1.75}
+.cover{background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);color:white;padding:72px 60px;position:relative;overflow:hidden}
+.cover::after{content:'';position:absolute;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.04);top:-100px;right:-100px}
+.badge{display:inline-block;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);border-radius:30px;padding:5px 18px;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:22px}
+.cover h1{font-size:54px;font-weight:900;letter-spacing:-1px;margin-bottom:6px}
+.cover h1 span{background:linear-gradient(90deg,#a78bfa,#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.cover p{font-size:18px;opacity:.75;margin-bottom:40px}
+.meta{display:flex;gap:36px;flex-wrap:wrap}
+.mi label{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;opacity:.5;display:block;margin-bottom:3px}
+.mi span{font-weight:600;font-size:14px}
+.wrap{max-width:980px;margin:0 auto;padding:56px 40px}
+.toc{background:white;border-radius:18px;padding:36px 40px;margin-bottom:44px;box-shadow:0 4px 24px rgba(0,0,0,.07)}
+.toc-h{font-size:11px;text-transform:uppercase;letter-spacing:2.5px;color:#7c3aed;font-weight:700;margin-bottom:18px}
+.toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}
+.toc a{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed #eee;text-decoration:none;color:#444;font-size:13.5px;transition:color .15s}
+.toc a:hover{color:#7c3aed}
+.toc a em{font-style:normal;font-size:10px;font-weight:700;color:#7c3aed;min-width:20px}
+.sec{background:white;border-radius:18px;padding:40px;margin-bottom:26px;box-shadow:0 4px 24px rgba(0,0,0,.06)}
+.sh{display:flex;gap:16px;align-items:flex-start;margin-bottom:28px;padding-bottom:22px;border-bottom:2px solid #f3f0ff}
+.sn{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#7c3aed,#3b82f6);display:flex;align-items:center;justify-content:center;color:white;font-weight:900;font-size:15px;flex-shrink:0}
+.st{font-size:21px;font-weight:800;color:#1a1a2e}
+.ss{font-size:13px;color:#999;margin-top:3px}
+h3{font-size:11px;font-weight:800;color:#7c3aed;text-transform:uppercase;letter-spacing:1px;margin:22px 0 10px}
+p{color:#555;margin-bottom:10px;font-size:14.5px}
+code{background:#f3f0ff;color:#7c3aed;padding:2px 8px;border-radius:5px;font-size:13px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pill{padding:5px 14px;border-radius:30px;font-size:13px;font-weight:500}
+.pv{background:#f3f0ff;color:#7c3aed}
+.pb{background:#eff6ff;color:#2563eb}
+.pg{background:#ecfdf5;color:#059669}
+.po{background:#fff7ed;color:#ea580c}
+.pr{background:#fef2f2;color:#dc2626}
+.card-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.card{background:#faf8ff;border:1px solid #ede9ff;border-radius:12px;padding:18px 20px}
+.card .ico{font-size:24px;margin-bottom:8px}
+.card h4{font-size:14px;font-weight:700;color:#1a1a2e;margin-bottom:5px}
+.card p{font-size:13px;margin:0;color:#666}
+.goal{border-left:4px solid #7c3aed;background:#faf8ff;padding:12px 18px;margin:8px 0;border-radius:0 10px 10px 0;font-size:14px;color:#333}
+.goal.b{border-color:#3b82f6;background:#eff8ff}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th{background:linear-gradient(135deg,#7c3aed,#3b82f6);color:white;padding:10px 14px;text-align:left;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+td{padding:10px 14px;border-bottom:1px solid #f0eeff;color:#444}
+tr:last-child td{border-bottom:none}tr:nth-child(even) td{background:#fdfcff}
+.sr{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #f0eeff}
+.sr:last-child{border-bottom:none}
+.sl{font-weight:700;color:#1a1a2e;min-width:170px;font-size:14px}
+.sv{font-size:14px;color:#555;flex:1}
+.sb{background:#7c3aed;color:white;border-radius:6px;padding:3px 11px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.ug{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.uc{background:#faf8ff;border:1px solid #ede9ff;border-radius:12px;padding:16px;text-align:center}
+.uc .ico{font-size:26px;margin-bottom:6px}
+.uc .n{font-size:12.5px;font-weight:600;color:#333}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.mc{background:linear-gradient(135deg,#7c3aed,#3b82f6);border-radius:14px;padding:22px;color:white}
+.mc .v{font-size:30px;font-weight:900}
+.mc .l{font-size:12.5px;opacity:.8;margin-top:3px}
+.tl{margin:14px 0}
+.tli{display:flex;gap:18px;margin-bottom:14px}
+.tll{display:flex;flex-direction:column;align-items:center}
+.tld{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#3b82f6);display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:11px;flex-shrink:0}
+.tlln{width:2px;flex:1;background:#ede9ff;margin-top:5px}
+.tli:last-child .tlln{display:none}
+.tlb{padding-top:6px;flex:1}
+.tlb h4{font-size:15px;font-weight:700;color:#1a1a2e;margin:0 0 4px}
+.tlb p{font-size:13px;color:#666;margin:0}
+.callout{background:linear-gradient(135deg,rgba(124,58,237,.07),rgba(59,130,246,.07));border:1px solid rgba(124,58,237,.2);border-radius:14px;padding:22px 26px;margin:18px 0}
+.callout p{margin:0;font-size:14px;color:#333}
+ul.s{list-style:none;margin:10px 0}
+ul.s li{padding:5px 0 5px 22px;position:relative;color:#555;font-size:14px}
+ul.s li::before{content:'›';position:absolute;left:0;color:#7c3aed;font-size:18px;font-weight:700;line-height:1.4}
+.code{background:#0f0c29;color:#a5f3fc;border-radius:14px;padding:26px;font-family:'Courier New',monospace;font-size:13px;line-height:1.9;overflow-x:auto;margin:14px 0}
+.code .d{color:#4a5568}.code .a{color:#a78bfa}.code .g{color:#86efac}
+.vision{background:linear-gradient(135deg,#0f0c29,#302b63);border-radius:18px;padding:40px;color:white;margin-top:4px;text-align:center}
+.vision h2{font-size:26px;font-weight:800;margin-bottom:14px}
+.vision p{opacity:.8;font-size:15px;max-width:640px;margin:0 auto 20px}
+.checks{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.chk{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:30px;padding:6px 18px;font-size:13px}
+footer{text-align:center;padding:36px;color:#bbb;font-size:13px}
+footer strong{color:#7c3aed}
+@media(max-width:640px){
+  .cover{padding:50px 28px}.cover h1{font-size:36px}
+  .wrap{padding:36px 20px}.toc-grid,.card-grid,.ug,.mg{grid-template-columns:1fr}
+  .sr{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="badge">📄 Product Requirements Document</div>
+  <h1>Image<span>Hub</span></h1>
+  <p>Free Image Search & Download Platform — Next.js + Tailwind CSS</p>
+  <div class="meta">
+    <div class="mi"><label>Version</label><span>v1.0</span></div>
+    <div class="mi"><label>Status</label><span>✅ Ready for Development</span></div>
+    <div class="mi"><label>Timeline</label><span>4 Weeks (Sprint)</span></div>
+    <div class="mi"><label>Platform</label><span>Web App — Next.js</span></div>
+    <div class="mi"><label>Deployment</label><span>Vercel</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- TOC -->
+<div class="toc">
+  <div class="toc-h">📋 Table of Contents</div>
+  <div class="toc-grid">
+    <a href="#s1"><em>01</em>Product Overview</a>
+    <a href="#s2"><em>02</em>Goals & Objectives</a>
+    <a href="#s3"><em>03</em>Target Users</a>
+    <a href="#s4"><em>04</em>Tech Stack</a>
+    <a href="#s5"><em>05</em>Feature Specifications</a>
+    <a href="#s6"><em>06</em>API Integration</a>
+    <a href="#s7"><em>07</em>Responsive Design</a>
+    <a href="#s8"><em>08</em>Performance Requirements</a>
+    <a href="#s9"><em>09</em>SEO Strategy</a>
+    <a href="#s10"><em>10</em>Folder Structure</a>
+    <a href="#s11"><em>11</em>UI/UX Guidelines</a>
+    <a href="#s12"><em>12</em>Security & Best Practices</a>
+    <a href="#s13"><em>13</em>Development Timeline</a>
+    <a href="#s14"><em>14</em>Future Enhancements</a>
+  </div>
+</div>
+
+<!-- 01 OVERVIEW -->
+<div class="sec" id="s1">
+  <div class="sh">
+    <div class="sn">01</div>
+    <div><div class="st">Product Overview</div><div class="ss">ImageHub kya hai aur kyun bana rahe hain?</div></div>
+  </div>
+  <p><strong>ImageHub</strong> ek modern, fast aur fully responsive <strong>free image search & download platform</strong> hai. Users yahan high-quality images search kar sakte hain, preview kar sakte hain, aur directly download kar sakte hain — bilkul free, bina kisi account ke.</p>
+  <p>Platform <strong>Unsplash / Pexels free APIs</strong> use karta hai image data ke liye, <strong>Next.js App Router</strong> pe build hoga, aur <strong>Pinterest-style Masonry grid</strong> mein images display hogi. Design clean, minimal aur mobile-first hoga.</p>
+  <h3>Core Value Proposition</h3>
+  <div class="card-grid">
+    <div class="card"><div class="ico">🔍</div><h4>Smart Image Search</h4><p>Real-time search with debounce — keyword type karo, results turant aayenge.</p></div>
+    <div class="card"><div class="ico">🖼️</div><h4>Masonry Grid Layout</h4><p>Pinterest-style beautiful layout — variable height images, 2 se 6 columns.</p></div>
+    <div class="card"><div class="ico">🗂️</div><h4>Category Filter</h4><p>Nature, Travel, Food, Architecture jaisi categories se browse karo.</p></div>
+    <div class="card"><div class="ico">⬇️</div><h4>One-Click Download</h4><p>Image detail page se directly high-quality image download kar sakte hain.</p></div>
+  </div>
+  <h3>Platform Highlights</h3>
+  <div class="pills">
+    <span class="pill pv">⚡ Fast Performance</span>
+    <span class="pill pb">📱 Fully Responsive</span>
+    <span class="pill pg">🔎 SEO Optimized</span>
+    <span class="pill po">🆓 Free Image API</span>
+    <span class="pill pv">🎨 Next.js + Tailwind</span>
+    <span class="pill pb">🚀 Vercel Deployed</span>
+  </div>
+</div>
+
+<!-- 02 GOALS -->
+<div class="sec" id="s2">
+  <div class="sh">
+    <div class="sn">02</div>
+    <div><div class="st">Goals & Objectives</div><div class="ss">V1 mein kya achieve karna hai?</div></div>
+  </div>
+  <h3>Primary Goals — V1 (Must Have)</h3>
+  <div class="goal">🔍 <strong>Fast Image Search</strong> — Real-time search with 500ms debounce, URL-based state management</div>
+  <div class="goal">🖼️ <strong>Masonry Responsive Grid</strong> — 2 se 6 columns, device ke hisaab se responsive</div>
+  <div class="goal">🗂️ <strong>Category Filter</strong> — Nature, Travel, Food, Architecture, People jaise categories</div>
+  <div class="goal">📄 <strong>Image Detail Page</strong> — Full preview, photographer info, tags, download button</div>
+  <div class="goal">⬇️ <strong>Download Feature</strong> — Direct image download with resolution info</div>
+  <div class="goal">🏆 <strong>High Performance</strong> — Lighthouse score 90+ across all categories</div>
+  <div class="goal">🔎 <strong>SEO Friendly</strong> — SSR, dynamic meta tags, Open Graph, clean URLs</div>
+  <h3>Secondary Goals — V2 (Future Scope)</h3>
+  <div class="goal b">👤 <strong>User Authentication</strong> — Google OAuth login (NextAuth.js)</div>
+  <div class="goal b">❤️ <strong>Save / Like Images</strong> — Personal collections feature</div>
+  <div class="goal b">🌙 <strong>Dark Mode</strong> — Theme toggle with user preference save</div>
+  <div class="goal b">📊 <strong>Download Analytics</strong> — Most downloaded images tracking</div>
+</div>
+
+<!-- 03 USERS -->
+<div class="sec" id="s3">
+  <div class="sh">
+    <div class="sn">03</div>
+    <div><div class="st">Target Users</div><div class="ss">ImageHub kiske liye bana hai?</div></div>
+  </div>
+  <div class="ug">
+    <div class="uc"><div class="ico">🎨</div><div class="n">Designers</div></div>
+    <div class="uc"><div class="ico">💻</div><div class="n">Developers</div></div>
+    <div class="uc"><div class="ico">📚</div><div class="n">Students</div></div>
+    <div class="uc"><div class="ico">✍️</div><div class="n">Content Creators & Bloggers</div></div>
+  </div>
+  <h3>User Demographics</h3>
+  <table>
+    <tr><th>Attribute</th><th>Detail</th></tr>
+    <tr><td>Age Group</td><td>16 – 35 years</td></tr>
+    <tr><td>Primary Device</td><td>📱 Mobile — 70%</td></tr>
+    <tr><td>Secondary Device</td><td>🖥️ Desktop — 25%</td></tr>
+    <tr><td>Other</td><td>📟 Tablet — 5%</td></tr>
+    <tr><td>Primary Need</td><td>Free high-quality images for projects, blogs, presentations, social media</td></tr>
+    <tr><td>Technical Literacy</td><td>Medium — basic web use comfortable hain</td></tr>
+  </table>
+  <div class="callout"><p>📌 <strong>Design Implication:</strong> 70% users mobile pe hain, isliye <strong>Mobile-First</strong> approach mandatory hai. Thumb-friendly navigation, fast mobile loads, aur touch-optimized interactions must hain.</p></div>
+</div>
+
+<!-- 04 TECH STACK -->
+<div class="sec" id="s4">
+  <div class="sh">
+    <div class="sn">04</div>
+    <div><div class="st">Tech Stack</div><div class="ss">ImageHub ka technical foundation</div></div>
+  </div>
+  <div class="sr"><div class="sl">Framework</div><div class="sv">Next.js 14+ (App Router)</div><div class="sb">Core</div></div>
+  <div class="sr"><div class="sl">Styling</div><div class="sv">Tailwind CSS v3</div><div class="sb">Core</div></div>
+  <div class="sr"><div class="sl">Image APIs</div><div class="sv">Unsplash API / Pexels API (Free Tier)</div><div class="sb">Core</div></div>
+  <div class="sr"><div class="sl">State Management</div><div class="sv">React Hooks — useState, useEffect, useCallback</div><div class="sb">Core</div></div>
+  <div class="sr"><div class="sl">Masonry Layout</div><div class="sv">CSS columns property ya react-masonry-css</div><div class="sb">Core</div></div>
+  <div class="sr"><div class="sl">Image Optimization</div><div class="sv">Next/Image — auto WebP, lazy load, srcset</div><div class="sb">Core</div></div>
+  <div class="sr"><div class="sl">Routing</div><div class="sv">Next.js App Router (file-based routing)</div><div class="sb">Core</div></div>
+  <div class="sr"><div class="sl">Deployment</div><div class="sv">Vercel — Global Edge CDN</div><div class="sb">Infra</div></div>
+  <div class="sr"><div class="sl">API Security</div><div class="sv">.env.local + Next.js Route Handlers (server-only)</div><div class="sb">Security</div></div>
+</div>
+
+<!-- 05 FEATURES -->
+<div class="sec" id="s5">
+  <div class="sh">
+    <div class="sn">05</div>
+    <div><div class="st">Feature Specifications</div><div class="ss">Har feature ka detailed breakdown</div></div>
+  </div>
+
+  <h3>5.1 — Home Page</h3>
+  <table>
+    <tr><th>Component</th><th>Description</th><th>Priority</th></tr>
+    <tr><td>Navbar</td><td>Logo + Search Bar, sticky on scroll, mobile mein icon/hamburger</td><td>🔴 P0 Critical</td></tr>
+    <tr><td>Hero Section</td><td>Tagline + large search bar + background image</td><td>🔴 P0 Critical</td></tr>
+    <tr><td>Category Filter Chips</td><td>Horizontal scroll chips: Nature, Travel, Food, Architecture, etc.</td><td>🟡 P1 High</td></tr>
+    <tr><td>Trending Searches</td><td>Popular keywords below search bar</td><td>🟡 P1 High</td></tr>
+    <tr><td>Masonry Image Grid</td><td>Page load pe trending images auto-load, infinite scroll enabled</td><td>🔴 P0 Critical</td></tr>
+    <tr><td>Footer</td><td>About, API attribution (Unsplash/Pexels credit required)</td><td>🟢 P2 Low</td></tr>
+  </table>
+
+  <h3>5.2 — Search Functionality</h3>
+  <ul class="s">
+    <li>Real-time search with <strong>500ms debounce</strong> — har keystroke pe API call nahi hoga</li>
+    <li>Search results route: <code>/search?q=keyword</code> — URL-based state, shareable link</li>
+    <li>Browser back/forward navigation correctly kaam karega</li>
+    <li>No results found pe friendly empty state UI with suggestions</li>
+    <li>Search input desktop pe auto-focus hoga</li>
+    <li>Input sanitization — XSS aur injection prevent karna</li>
+  </ul>
+
+  <h3>5.3 — Category Filter</h3>
+  <ul class="s">
+    <li>Home page pe horizontal scrollable category chips</li>
+    <li>Categories: Nature, Travel, Food, Architecture, People, Technology, Animals, Abstract</li>
+    <li>Chip click karne pe <code>/search?q=nature</code> jaisa URL trigger hoga</li>
+    <li>Active category visually highlighted rahega</li>
+    <li>Mobile pe touch-friendly swipe karna possible hoga</li>
+  </ul>
+
+  <h3>5.4 — Masonry Grid Layout</h3>
+  <table>
+    <tr><th>Screen</th><th>Width</th><th>Columns</th><th>Gap</th></tr>
+    <tr><td>Mobile</td><td>&lt; 640px</td><td>2</td><td>8px</td></tr>
+    <tr><td>Tablet</td><td>640–1024px</td><td>3</td><td>12px</td></tr>
+    <tr><td>Desktop</td><td>1024–1440px</td><td>4</td><td>16px</td></tr>
+    <tr><td>Large Desktop</td><td>&gt;1440px</td><td>5–6</td><td>16px</td></tr>
+  </table>
+  <p>Images ka <strong>variable height preserve</strong> hoga — no forced crop. Hover pe photographer name overlay dikhega. Implementation: CSS <code>columns</code> (preferred, zero dependencies) ya <code>react-masonry-css</code>.</p>
+
+  <h3>5.5 — Image Detail Page &nbsp;<code>/photo/[id]</code></h3>
+  <ul class="s">
+    <li>Full-resolution image preview — aspect ratio preserved</li>
+    <li>Photographer name, profile link aur required API attribution</li>
+    <li>Tags as clickable chips — click karne pe search trigger hogi</li>
+    <li>Download button — resolution display karega (e.g., 4000 × 3000 px) before download</li>
+    <li>Related images section — same search/category ke 6–12 images</li>
+    <li>Har image ka dynamic meta tags — SEO ke liye</li>
+    <li>Back button / breadcrumb navigation</li>
+  </ul>
+
+  <h3>5.6 — Download Feature</h3>
+  <ul class="s">
+    <li>Direct download via API-provided download URL</li>
+    <li>Image resolution download se pehle display hogi</li>
+    <li>Unsplash download tracking API call mandatory hai (Unsplash TOS requirement)</li>
+    <li>Fallback: direct download fail hone pe new tab mein image open hogi</li>
+    <li>Download button pe clear CTA — "Download Free" text</li>
+  </ul>
+</div>
+
+<!-- 06 API -->
+<div class="sec" id="s6">
+  <div class="sh">
+    <div class="sn">06</div>
+    <div><div class="st">API Integration</div><div class="ss">Free image APIs aur data fetching strategy</div></div>
+  </div>
+  <h3>Recommended Free APIs</h3>
+  <table>
+    <tr><th>API</th><th>Free Tier</th><th>Rate Limit</th><th>Key Features</th></tr>
+    <tr><td><strong>Unsplash API</strong></td><td>✅ Yes</td><td>50/hr (demo) · 5000/hr (production)</td><td>High-quality photos, download tracking, tags, collections</td></tr>
+    <tr><td><strong>Pexels API</strong></td><td>✅ Yes</td><td>200 requests/hour</td><td>Photos + videos, curated content, simple key auth</td></tr>
+  </table>
+  <h3>API Endpoints Used</h3>
+  <table>
+    <tr><th>Feature</th><th>Endpoint</th></tr>
+    <tr><td>Trending / Home Images</td><td>GET /photos (Unsplash) or GET /curated (Pexels)</td></tr>
+    <tr><td>Search Images</td><td>GET /search/photos?query=keyword</td></tr>
+    <tr><td>Image Detail</td><td>GET /photos/:id</td></tr>
+    <tr><td>Download Tracking</td><td>GET /photos/:id/download (Unsplash TOS)</td></tr>
+    <tr><td>Related Images</td><td>GET /search/photos?query=tags</td></tr>
+  </table>
+  <h3>Fetching Strategy</h3>
+  <ul class="s">
+    <li>Saari API calls <strong>server-side Route Handlers</strong> se hongi — API keys kabhi browser bundle mein nahi aayengi</li>
+    <li>Response caching: <code>next: &#123; revalidate: 3600 &#125;</code> — stable queries ke liye 1 hour cache</li>
+    <li>Error handling: network errors, rate limit (429), empty results, malformed responses</li>
+    <li>Graceful fallback UI — API fail hone pe user-friendly error message</li>
+  </ul>
+  <h3>Environment Configuration</h3>
+  <div class="code">
+<span class="d"># .env.local — KABHI COMMIT MAT KARO, .gitignore mein add karo</span>
+<span class="a">UNSPLASH_ACCESS_KEY</span>=your_unsplash_access_key_here
+<span class="a">PEXELS_API_KEY</span>=your_pexels_api_key_here
+
+<span class="d"># Vercel Dashboard mein bhi same keys add karo production ke liye</span>
+  </div>
+</div>
+
+<!-- 07 RESPONSIVE -->
+<div class="sec" id="s7">
+  <div class="sh">
+    <div class="sn">07</div>
+    <div><div class="st">Responsive Design Requirements</div><div class="ss">Mobile-first, fluid aur adaptive layout</div></div>
+  </div>
+  <table>
+    <tr><th>Screen</th><th>Width</th><th>Grid Cols</th><th>Navbar Behavior</th></tr>
+    <tr><td>Mobile</td><td>&lt; 640px</td><td>2</td><td>Icon + Hamburger menu</td></tr>
+    <tr><td>Tablet</td><td>640–1024px</td><td>3</td><td>Compact horizontal bar</td></tr>
+    <tr><td>Desktop</td><td>1024–1440px</td><td>4</td><td>Full navbar with links</td></tr>
+    <tr><td>Large Desktop</td><td>&gt;1440px</td><td>5–6</td><td>Full navbar + extra spacing</td></tr>
+  </table>
+  <h3>Design Principles</h3>
+  <div class="pills">
+    <span class="pill pv">📱 Mobile First</span>
+    <span class="pill pb">📌 Sticky Navbar</span>
+    <span class="pill pg">🖼️ Fluid Images</span>
+    <span class="pill po">⏳ Lazy Loading</span>
+    <span class="pill pv">👆 44px Touch Targets</span>
+    <span class="pill pr">🚫 No Horizontal Scroll</span>
+  </div>
+</div>
+
+<!-- 08 PERFORMANCE -->
+<div class="sec" id="s8">
+  <div class="sh">
+    <div class="sn">08</div>
+    <div><div class="st">Performance Requirements</div><div class="ss">Speed targets aur optimization techniques</div></div>
+  </div>
+  <div class="mg">
+    <div class="mc"><div class="v">90+</div><div class="l">Lighthouse Score Target</div></div>
+    <div class="mc"><div class="v">&lt; 2s</div><div class="l">Page Load Time (LCP)</div></div>
+    <div class="mc"><div class="v">100</div><div class="l">Accessibility Score</div></div>
+    <div class="mc"><div class="v">∞</div><div class="l">Infinite Scroll Support</div></div>
+  </div>
+  <table>
+    <tr><th>Technique</th><th>Implementation</th><th>Impact</th></tr>
+    <tr><td>Image Lazy Loading</td><td>Next/Image with loading="lazy"</td><td>🔴 High</td></tr>
+    <tr><td>Next/Image Optimization</td><td>Auto WebP conversion, responsive srcset</td><td>🔴 High</td></tr>
+    <tr><td>API Response Caching</td><td>next: &#123; revalidate: 3600 &#125;</td><td>🟡 Medium</td></tr>
+    <tr><td>Infinite Scroll</td><td>IntersectionObserver API + pagination</td><td>🟡 Medium</td></tr>
+    <tr><td>Debounced Search</td><td>500ms delay on keystroke</td><td>🟡 Medium</td></tr>
+    <tr><td>Skeleton Loaders</td><td>Animated placeholder cards (CLS improve)</td><td>🟢 UX</td></tr>
+    <tr><td>Server-Side Rendering</td><td>Next.js SSR for initial page data</td><td>🔴 High (LCP)</td></tr>
+  </table>
+</div>
+
+<!-- 09 SEO -->
+<div class="sec" id="s9">
+  <div class="sh">
+    <div class="sn">09</div>
+    <div><div class="st">SEO Strategy</div><div class="ss">Search engine mein discoverability</div></div>
+  </div>
+  <table>
+    <tr><th>SEO Element</th><th>Implementation</th></tr>
+    <tr><td>Dynamic Meta Tags</td><td>Next.js generateMetadata() — har page ka unique title + description</td></tr>
+    <tr><td>Open Graph Tags</td><td>og:title, og:image, og:description — social share preview ke liye</td></tr>
+    <tr><td>Sitemap.xml</td><td>Auto-generated, Google Search Console mein submit karo</td></tr>
+    <tr><td>Robots.txt</td><td>All crawlers allow, /api/* routes block</td></tr>
+    <tr><td>Clean URLs</td><td>/search?q=nature, /photo/abc123 — no hash routing</td></tr>
+    <tr><td>Server-Side Rendering</td><td>Saare pages pre-rendered HTML return karte hain crawlers ke liye</td></tr>
+    <tr><td>Image Alt Text</td><td>API description/tags se dynamic alt text — accessibility + SEO</td></tr>
+  </table>
+</div>
+
+<!-- 10 FOLDER STRUCTURE -->
+<div class="sec" id="s10">
+  <div class="sh">
+    <div class="sn">10</div>
+    <div><div class="st">Folder Structure</div><div class="ss">Next.js App Router project layout</div></div>
+  </div>
+  <div class="code">
+imagehub/
+<span class="a">├── app/</span>
+│   ├── page.js                  <span class="d"># Home page — trending images</span>
+│   ├── layout.js                <span class="d"># Root layout — Navbar + Footer wrap</span>
+│   ├── loading.js               <span class="d"># Global skeleton loading UI</span>
+│   ├── error.js                 <span class="d"># Global error boundary</span>
+│   ├── search/
+│   │   └── page.js              <span class="d"># /search?q=keyword</span>
+│   ├── photo/
+│   │   └── [id]/page.js         <span class="d"># /photo/[id] — image detail page</span>
+│   └── api/
+│       ├── images/route.js      <span class="d"># Server-side images handler</span>
+│       ├── search/route.js      <span class="d"># Server-side search handler</span>
+│       └── download/route.js    <span class="d"># Download tracking handler</span>
+
+<span class="a">├── components/</span>
+│   ├── Navbar.js                <span class="d"># Logo + SearchBar + sticky behavior</span>
+│   ├── SearchBar.js             <span class="d"># Debounced search input</span>
+│   ├── MasonryGrid.js           <span class="d"># CSS columns masonry layout</span>
+│   ├── ImageCard.js             <span class="d"># Single image card + hover overlay</span>
+│   ├── SkeletonCard.js          <span class="d"># Loading placeholder card</span>
+│   ├── CategoryChips.js         <span class="d"># Horizontal scroll category chips</span>
+│   └── Footer.js                <span class="d"># Attribution + links</span>
+
+<span class="a">├── lib/</span>
+│   ├── api.js                   <span class="d"># API call utility functions</span>
+│   └── helpers.js               <span class="d"># Debounce, sanitize, formatters</span>
+
+<span class="a">├── public/</span>
+│   ├── sitemap.xml
+│   └── robots.txt
+
+<span class="a">├── styles/</span>
+│   └── globals.css
+
+├── .env.local                   <span class="d"># API keys — GITIGNORE MEIN ADD KARO</span>
+├── .gitignore
+├── next.config.js               <span class="d"># Image domain whitelist</span>
+└── tailwind.config.js
+  </div>
+</div>
+
+<!-- 11 UI/UX -->
+<div class="sec" id="s11">
+  <div class="sh">
+    <div class="sn">11</div>
+    <div><div class="st">UI / UX Guidelines</div><div class="ss">Visual design language aur interaction patterns</div></div>
+  </div>
+  <table>
+    <tr><th>Element</th><th>Specification</th></tr>
+    <tr><td>Background</td><td>Clean white #FFFFFF — light gray #F8F9FA sections ke liye</td></tr>
+    <tr><td>Cards</td><td>box-shadow: 0 2px 12px rgba(0,0,0,0.08) — soft shadow, border-radius 10px</td></tr>
+    <tr><td>Typography</td><td>Inter ya system-ui — weight 400/600/700 hierarchy</td></tr>
+    <tr><td>Primary Color</td><td>#7C3AED (violet/purple) — CTAs, links, active states</td></tr>
+    <tr><td>Image Cards</td><td>Variable height preserve — no forced crop</td></tr>
+    <tr><td>Spacing</td><td>Consistent 8px grid system throughout</td></tr>
+  </table>
+  <h3>Interaction Patterns</h3>
+  <ul class="s">
+    <li><strong>Hover zoom</strong> — transform: scale(1.03), transition: 0.25s ease-out</li>
+    <li><strong>Skeleton loading</strong> — shimmer animated gray placeholders</li>
+    <li><strong>Photographer overlay</strong> — bottom gradient + name on image hover</li>
+    <li><strong>Infinite scroll</strong> — new images automatically load at bottom</li>
+    <li><strong>Smooth transitions</strong> — no layout shifts (CLS optimized)</li>
+    <li><strong>Category chip active state</strong> — selected chip highlighted with primary color</li>
+  </ul>
+</div>
+
+<!-- 12 SECURITY -->
+<div class="sec" id="s12">
+  <div class="sh">
+    <div class="sn">12</div>
+    <div><div class="st">Security & Best Practices</div><div class="ss">App aur users ko protect karna</div></div>
+  </div>
+  <table>
+    <tr><th>Concern</th><th>Mitigation</th></tr>
+    <tr><td>API Key Exposure</td><td>Server-side Route Handlers — keys kabhi browser bundle mein nahi aayengi</td></tr>
+    <tr><td>Rate Limiting</td><td>500ms debounce + API caching — rate limit exhaustion prevent hogi</td></tr>
+    <tr><td>Input Sanitization</td><td>Search query trim, encode, length-limit karo API pe pass karne se pehle</td></tr>
+    <tr><td>Error Fallback UI</td><td>Error boundaries — raw error messages users ko kabhi nahi dikhenge</td></tr>
+    <tr><td>Image Domain Whitelist</td><td>next.config.js mein sirf images.unsplash.com, images.pexels.com allowed</td></tr>
+    <tr><td>Git Safety</td><td>.env.local gitignore mein — production mein Vercel Env Variables use karo</td></tr>
+  </table>
+</div>
+
+<!-- 13 TIMELINE -->
+<div class="sec" id="s13">
+  <div class="sh">
+    <div class="sn">13</div>
+    <div><div class="st">Development Timeline</div><div class="ss">4-week sprint plan</div></div>
+  </div>
+  <div class="tl">
+    <div class="tli">
+      <div class="tll"><div class="tld">W1</div><div class="tlln"></div></div>
+      <div class="tlb">
+        <h4>Week 1 — UI & Layout Foundation</h4>
+        <p>Next.js + Tailwind setup, Navbar, Hero Section, Category Chips, Masonry Grid with mock/placeholder data, responsive breakpoints (mobile se desktop), Skeleton loader components.</p>
+      </div>
+    </div>
+    <div class="tli">
+      <div class="tll"><div class="tld">W2</div><div class="tlln"></div></div>
+      <div class="tlb">
+        <h4>Week 2 — API Integration</h4>
+        <p>Unsplash/Pexels API connect karo Route Handlers se, real image data masonry grid mein, search functionality with 500ms debounce, URL-based state, error handling aur fallback UI.</p>
+      </div>
+    </div>
+    <div class="tli">
+      <div class="tll"><div class="tld">W3</div><div class="tlln"></div></div>
+      <div class="tlb">
+        <h4>Week 3 — Image Detail & Infinite Scroll</h4>
+        <p>Image detail page (/photo/[id]) — full preview, photographer info, clickable tags, download button with resolution. IntersectionObserver se infinite scroll, related images section, dynamic meta tags per image.</p>
+      </div>
+    </div>
+    <div class="tli">
+      <div class="tll"><div class="tld">W4</div><div class="tlln"></div></div>
+      <div class="tlb">
+        <h4>Week 4 — SEO, Performance & Deploy</h4>
+        <p>Open Graph tags, sitemap.xml, robots.txt generate karo. Lighthouse audit run karo (target 90+). Next/Image optimization review. Vercel pe deploy karo. Cross-device QA. Production launch! 🚀</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 14 FUTURE -->
+<div class="sec" id="s14">
+  <div class="sh">
+    <div class="sn">14</div>
+    <div><div class="st">Future Enhancements (V2+)</div><div class="ss">V1 ke baad ka roadmap</div></div>
+  </div>
+  <div class="card-grid">
+    <div class="card"><div class="ico">🔐</div><h4>User Login (Google Auth)</h4><p>NextAuth.js Google OAuth — images save karo, collections sync karo.</p></div>
+    <div class="card"><div class="ico">❤️</div><h4>Save / Like Feature</h4><p>Favourite images save karo — V1 localStorage mein, V2 account-based.</p></div>
+    <div class="card"><div class="ico">🌙</div><h4>Dark Mode</h4><p>Tailwind dark: class toggle — preference localStorage mein save.</p></div>
+    <div class="card"><div class="ico">🤖</div><h4>AI Image Search</h4><p>Natural language queries — "a red umbrella on a rainy street".</p></div>
+    <div class="card"><div class="ico">📊</div><h4>Admin Dashboard</h4><p>Download analytics, popular searches, API usage stats.</p></div>
+    <div class="card"><div class="ico">🌐</div><h4>Multi-API Aggregation</h4><p>Unsplash + Pexels + Pixabay results ek unified grid mein.</p></div>
+  </div>
+</div>
+
+<!-- METRICS -->
+<div class="sec">
+  <div class="sh">
+    <div class="sn">📌</div>
+    <div><div class="st">Success Metrics</div><div class="ss">ImageHub ki success kaise measure karenge</div></div>
+  </div>
+  <table>
+    <tr><th>Metric</th><th>Target</th><th>Tool</th></tr>
+    <tr><td>Page Load Time (LCP)</td><td>&lt; 2 seconds</td><td>Lighthouse / Vercel Analytics</td></tr>
+    <tr><td>Lighthouse Score</td><td>90+ all categories</td><td>Google Lighthouse</td></tr>
+    <tr><td>Bounce Rate</td><td>&lt; 40%</td><td>Google Analytics</td></tr>
+    <tr><td>Avg. Session Duration</td><td>&gt; 2 minutes</td><td>Google Analytics</td></tr>
+    <tr><td>Daily Searches</td><td>500+ (month 1 goal)</td><td>Custom event tracking</td></tr>
+  </table>
+</div>
+
+<!-- VISION -->
+<div class="vision">
+  <h2>🎯 Final Vision</h2>
+  <p>ImageHub ek fast, modern aur fully responsive free image search platform hoga — jahan koi bhi user seconds mein apni perfect image dhundh sake aur download kar sake. Clean design, fast performance, aur zero friction.</p>
+  <div class="checks">
+    <div class="chk">✅ Professional Design</div>
+    <div class="chk">✅ Pinterest-style Layout</div>
+    <div class="chk">✅ Production-Ready Next.js</div>
+    <div class="chk">✅ Mobile First</div>
+    <div class="chk">✅ 100% Free Images</div>
+  </div>
+</div>
+
+</div>
+<footer><strong>ImageHub PRD v1.0</strong> &nbsp;|&nbsp; Development Team &nbsp;|&nbsp; Confidential &nbsp;|&nbsp; 2024</footer>
+</body>
+</html>
